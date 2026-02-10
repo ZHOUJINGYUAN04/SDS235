@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EDA Storyboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+
+      <!-- Theme Toggle at Top Right -->
+      <div class="theme-toggle-wrapper">
+        <button id="toggleThemeBtn" class="btn btn-ghost">Toggle Theme</button>
+      </div>
+    
+      <div class="container">
+        <h1>Boston Economic Indicators EDA Dashboard</h1>
+        <p class="subtitle">
+          This is a legacy dataset of economic indicators tracked monthly between January 2013 and December 2019, collected
+          by the City of Boston Planning Department, formerly known as the Boston Planning and Development Agency (BPDA).
+        </p>
+    
+        <nav class="nav">
+          <a href="#data">Dataset Overview</a>
+          <a href="#summary">Summary Statistics</a>
+          <a href="#distributions">Distributions and Frequencies</a>
+          <a href="#relationships">Relationships</a>
+          <a href="#hypotheses">Testable Hypotheses</a>
+        </nav>
+    
+        <p class="nav-hint">Click the button to navigate</p>
+      </div>
+    </header>
+    
+
+    <main class="container">
+      <!-- Phase 2 Req 2: synopsis, link, bias -->
+      <section id="data" class="section card hover-glow">
+        <h2>(1) Dataset Overview</h2>
+
+<p>
+  <span class="muted">
+    The Economic Indicators dataset provides monthly measures of Boston’s economic conditions from 2013 to 2019. 
+    It includes variables related to employment, housing markets, mobility patterns, real estate development, and broader economic activity.
+  </span>
+</p>
+
+<p>
+  <strong>Source:</strong>
+  <a class="link" href="https://data.boston.gov/dataset/economic-indicators-legacy-portal" target="_blank" rel="noreferrer">
+    Boston Economic Indicators Dataset
+  </a>
+</p>
+
+<div class="callout">
+  <h3>Dataset Basic Information</h3>
+
+  <table class="overview-table">
+    <tr>
+      <th>Unit of Observation</th>
+      <td>Monthly record representing citywide economic indicators for Boston</td>
+    </tr>
+
+    <tr>
+      <th>Time Span</th>
+      <td>January 2013 → December 2019</td>
+    </tr>
+    <tr>
+        <th>Theme</th>
+        <td>Economic Development</td>
+      </tr>
+  
+      <tr>
+        <th>Publisher</th>
+        <td>Department of Innovation and Technology (City of Boston)</td>
+      </tr>
+  
+      <tr>
+        <th>License</th>
+        <td>Open Data Commons Public Domain Dedication and License (PDDL)</td>
+      </tr>
+
+    <tr>
+      <th>Rows</th>
+      <td>84 rows</td>
+    </tr>
+
+    <tr>
+      <th>Columns</th>
+      <td>19 columns</td>
+    </tr>
+    <tr>
+        <th>Quantitative Variables</th>
+        <td>
+          logan_passengers, logan_intl_flights, hotel_occup_rate,
+          hotel_avg_daily_rate, total_jobs, unemp_rate,
+          labor_force_part_rate, pipeline_unit,
+          pipeline_total_dev_cost, pipeline_sqft,
+          pipeline_const_jobs, foreclosure_pet,
+          foreclosure_deeds, med_housing_price,
+          housing_sales_vol, new_housing_const_permits,
+          new_affordable_housing_permits
+        </td>
+
+    
+  </table>
+</div>
+<div class="callout">
+  <h3>Potential Biases in Dataset</h3>
+
+  <table class="overview-table">
+    <tr>
+      <th>Missing Data Bias</th>
+      <td>There are massive zeros in some variables, which may represent missing data rather than actual economic values, including foreclosure_pet, foreclosure_deeds, med_housing_price, housing_sales_vol, new_housing_const_permits,new_affordable_housing_permits</td>
+    </tr>
+
+    <tr>
+      <th>Confounding Variable Bias</th>
+      <td>The dataset represents data from Boston citywide this means that the inequality of neighborhood, job disparities is not considered.</td>
+    </tr>
+    <tr>
+        <th>Time Series Bias (2013-2019)</th>
+        <td>This dataset does not consider the COVID-19 impact.</td>
+      </tr>
+  
+      <tr>
+        <th>Sampling Bias</th>
+        <td>Some minority group data is under-represented towards administrative purpose</td>
+      </tr>
+    
+  </table>
+</div>
+</section>
+
+      <!-- Phase 2 Req 3: summary stats + context -->
+      <section id="summary" class="section card">
+        <h2> (2) Summary Statistics</h2>
+        <p class="muted">
+          The detailed quantitative summary table of timer-series dataset using more variables from R output.
+        </p>
+        <div class="stat-block hover-glow">
+          <h3>Quantitative Variables</h3>
+        
+          <table class="summary-table">
+            <tr>
+              <th>Variable</th>
+              <th>Mean</th>
+              <th>Median</th>
+              <th>Min</th>
+              <th>Max</th>
+            </tr>
+        
+            <tr>
+              <td>Unemployment Rate</td>
+              <td>4.04%</td>
+              <td>3.80%</td>
+              <td>2.00%</td>
+              <td>7.00%</td>
+            </tr>
+        
+            <tr>
+              <td>Total Jobs</td>
+              <td>355,989</td>
+              <td>352,823</td>
+              <td>322,957</td>
+              <td>392,536</td>
+            </tr>
+        
+            <tr>
+              <td>Logan Passengers</td>
+              <td>3,015,647</td>
+              <td>3,018,654</td>
+              <td>1,878,731</td>
+              <td>4,120,937</td>
+            </tr>
+        
+            <tr>
+              <td>Logan Intl Flights</td>
+              <td>3,941</td>
+              <td>3,960</td>
+              <td>2,587</td>
+              <td>5,260</td>
+            </tr>
+        
+            <tr>
+              <td>Hotel Occupancy Rate</td>
+              <td>81.77%</td>
+              <td>87.75%</td>
+              <td>57.20%</td>
+              <td>93.10%</td>
+            </tr>
+        
+            <tr>
+              <td>Hotel Avg Daily Rate ($)</td>
+              <td>$244.40</td>
+              <td>$250.30</td>
+              <td>$157.90</td>
+              <td>$337.90</td>
+            </tr>
+        
+            <tr>
+              <td>Labor Force Participation Rate</td>
+              <td>64.60%</td>
+              <td>64.35%</td>
+              <td>62.60%</td>
+              <td>67.60%</td>
+            </tr>
+        
+            <tr>
+              <td>Pipeline Dev Cost ($)</td>
+              <td>$480,500,000</td>
+              <td>$283,500,000</td>
+              <td>$0</td>
+              <td>$2,756,000,000</td>
+            </tr>
+        
+            <tr>
+              <td>Median Housing Price</td>
+              <td>$167,328</td>
+              <td>$0</td>
+              <td>$0</td>
+              <td>$517,750</td>
+            </tr>
+        
+          </table>
+        
+          <p class="note muted">
+            Overall indicators suggest steady economic growth from 2013–2019, with increasing employment, airport traffic, and development activity. Housing and development cost variables show strong skewness and variability.
+          </p>
+        </div>
+      </section>
+      <!-- Phase 2 Req 3: distribution/frequency visualizations -->
+<section id="distributions" class="section card">
+  <h2>(3) Distributions and Frequencies</h2>
+  <p class="muted">
+    The following distribution visualizations were generated using R and illustrate the spread and variability of key economic indicators.
+  </p>
+
+  <div class="plot-grid">
+
+    <!-- Unemployment Rate -->
+    <figure class="plot-card hover-glow">
+      <img src="Unemployment rate.png" alt="Histogram of unemployment rate">
+    </figure>
+
+    <!-- Total Jobs -->
+    <figure class="plot-card hover-glow">
+      <img src="number of jobs.png" alt="Histogram of total jobs">
+    </figure>
+
+    <!-- Logan Passengers -->
+    <figure class="plot-card hover-glow">
+      <img src="number of logan passengers.png" alt="Histogram of Logan passengers">
+    </figure>
+
+    <!-- Hotel Occupancy Rate -->
+    <figure class="plot-card hover-glow">
+      <img src="number of logan int flights.png" alt="Histogram of number of international flights in Logan">
+    </figure>
+
+  </div>
+</section>
+<!-- Phase 2 Req 3: relationship visualizations -->
+<section id="relationships" class="section card clickable-section">
+  <h2>(4) Relationships to Investigate</h2>
+  <p class="muted">
+    The following visualizations explore relationships between key economic indicators and housing market variables. All outputs are genereted by R.
+  </p>
+
+  <div class="plot-grid">
+
+    <!-- Relationship 1 -->
+    <figure id="rel1" class="plot-card hover-glow clickable-section">
+      <img src="time series analysis.png" alt="Unemployment vs Total Jobs over time">
+    </figure>
+
+    <!-- Relationship 2 -->
+    <figure id="rel2" class="plot-card hover-glow clickable-section">
+      <img src="hotel and int flight.png" alt="Flights, Passengers, Hotel ADR">
+    </figure>
+
+    <!-- Relationship 3 -->
+    <figure class="plot-card hover-glow">
+      <img src="housing and development.png" alt="Pipeline Units vs Housing Sales">
+    </figure>
+
+    <!-- Relationship 4 -->
+    <figure id="rel4" class="plot-card hover-glow clickable-section">
+      <img src="pipeline cost and unit.png" alt="Pipeline cost and unit">
+    </figure>
+
+  </div>
+</section>
+<section id="hypotheses" class="section card">
+  <h2>(5) Testable hypotheses</h2>
+  <p class="muted">
+    Below are three hypotheses. Click the button to jump to the related relationship visualization.
+  </p>
+
+  <ol id="hypothesisList" class="hypothesis-list">
+
+    <li class="hypothesis-item">
+      <h3>Hypothesis 1</h3>
+      <p><strong>Claim:</strong> <span class="muted">There is a statistically significant negative trend in unemployment rate over time and a statistically significant positive trend in total jobs over time between 2013 and 2019.</span></p>
+      <p><strong>EDA evidence:</strong> <span class="muted">The time-series visualization shows unemployment declining steadily while total jobs increase across the same period.</span></p>
+      <p><strong>How to test:</strong> <span class="muted">Conduct two separate linear regressions: unemp_rate~time_idex and total_job~time_index</span></p>
+      <button class="btn btn-ghost jump-btn" data-target="rel1">EDA Evidence</button>
+    </li>
+
+    <li class="hypothesis-item">
+      <h3>Hypothesis 2</h3>
+      <p><strong>Claim:</strong> <span class="muted">Positive correlation between Hotel Average Daily Rate and Number of International Flights and Number of Passengers</span></p>
+      <p><strong>EDA evidence:</strong> <span class="muted">Scatterplots show that months with more flights and passengers tend to correspond with higher hotel average daily rates and EDA could draw a linear regression line</span></p>
+      <p><strong>How to test:</strong> <span class="muted">Run correlation and regression models and test p-value and R-squared value.</span></p>
+      <button class="btn btn-ghost jump-btn" data-target="rel2">EDA Evidence</button>
+    </li>
+
+    <li class="hypothesis-item">
+      <h3>Hypothesis 3</h3>
+      <p><strong>Claim:</strong> <span class="muted">Positive correlation between pipeline development cost and pipeline units</span></p>
+      <p><strong>EDA evidence:</strong> <span class="muted">Scatterplot shows upward trend between development cost and pipeline units and EDA could draw a linear regression line.</span></p>
+      <p><strong>How to test:</strong> <span class="muted">Test in correlation and linear regression, may also use other transformation in need and test p-value and R-squared value</span></p>
+      <button class="btn btn-ghost jump-btn" data-target="rel4">EDA Evidence</button>
+    </li>
+
+  </ol>
+</section>
+
+
+      
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="muted">
+          SDS/CSC 235 HW2: Zhou Jingyuan
+        </p>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+  </body>
+</html>
